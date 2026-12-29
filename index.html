@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon" data-perf="balanced">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#070b1a">
+  <meta name="description" content="ZENOVA — Next-Generation Futuristic Music Player with Signature Three-Bar Sound System, 3D Visualizer, Tamil & English Voice Control, Local & Cloud Libraries.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https: http:; connect-src 'self' https: http:;">
+  <title>ZENOVA — Next-Gen Music Player</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/effects.css">
+  <link rel="stylesheet" href="./css/views.css">
+</head>
+<body>
+  <!-- Boot Splash Screen -->
+  <div id="boot-splash" aria-label="Loading ZENOVA">
+    <div class="three-bars tb-hero with-reflection" data-zenova-bars="3" aria-hidden="true">
+      <div class="tb-bar-wrap"><div class="tb-bar b1" style="--lvl:0.55"></div><div class="tb-reflect b1"></div></div>
+      <div class="tb-bar-wrap"><div class="tb-bar b2" style="--lvl:0.92"></div><div class="tb-reflect b2"></div></div>
+      <div class="tb-bar-wrap"><div class="tb-bar b3" style="--lvl:0.68"></div><div class="tb-reflect b3"></div></div>
+    </div>
+    <div class="boot-title grad-text">ZENOVA</div>
+    <div class="boot-sub">Initializing Next-Gen Soundstage</div>
+    <div class="boot-progress"><div class="boot-progress-fill"></div></div>
+  </div>
+
+  <!-- Ambient Reactive Background Engine -->
+  <div id="ambient-layer" aria-hidden="true">
+    <div id="ambient-art"></div>
+    <div id="ambient-custom"></div>
+    <div id="holo-grid"></div>
+    <canvas id="ambient-canvas"></canvas>
+    <div id="ambient-vignette"></div>
+  </div>
+
+  <!-- Main Responsive Application Shell -->
+  <div id="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside id="sidebar" aria-label="Primary Navigation">
+      <div class="brand-lockup">
+        <div class="three-bars tb-logo" data-zenova-bars="3" aria-hidden="true">
+          <div class="tb-bar-wrap"><div class="tb-bar b1" style="--lvl:0.62"></div></div>
+          <div class="tb-bar-wrap"><div class="tb-bar b2" style="--lvl:0.94"></div></div>
+          <div class="tb-bar-wrap"><div class="tb-bar b3" style="--lvl:0.74"></div></div>
+        </div>
+        <div class="brand-title">
+          <span class="brand-name grad-text">ZENOVA</span>
+          <span class="brand-tag">Tri-Band Audio</span>
+        </div>
+      </div>
+
+      <div class="nav-group-label">Discover</div>
+      <nav class="nav-list">
+        <button class="nav-btn active" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 10.5 9-7 9 7V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-btn" data-nav="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>My Library</span>
+          <span class="nav-badge" id="nav-lib-count">0</span>
+        </button>
+        <button class="nav-btn" data-nav="cloud">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span>Cloud Hub</span>
+          <span class="nav-badge" id="nav-cloud-count">0</span>
+        </button>
+        <button class="nav-btn" data-nav="playlists">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h12M4 12h12M4 18h8"/><circle cx="19" cy="17" r="3"/></svg>
+          <span>Playlists</span>
+        </button>
+      </nav>
+
+      <div class="nav-group-label">Experience</div>
+      <nav class="nav-list">
+        <button class="nav-btn" data-nav="visualizer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="9" width="4" height="11" rx="2"/><rect x="10" y="4" width="4" height="16" rx="2"/><rect x="16" y="7" width="4" height="13" rx="2"/></svg>
+          <span>Visualizer</span>
+        </button>
+        <button class="nav-btn" data-nav="voice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3M8 22h8"/></svg>
+          <span>Voice Control</span>
+        </button>
+        <button class="nav-btn" data-nav="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status">
+          <span>Engine</span>
+          <span class="badge badge-local" id="audio-mode-badge">LIVE FFT</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Top Header Bar -->
+    <header id="topbar">
+      <div class="topbar-left">
+        <div class="mobile-brand">
+          <div class="three-bars tb-logo" data-zenova-bars="3" aria-hidden="true">
+            <div class="tb-bar-wrap"><div class="tb-bar b1" style="--lvl:0.55"></div></div>
+            <div class="tb-bar-wrap"><div class="tb-bar b2" style="--lvl:0.9"></div></div>
+            <div class="tb-bar-wrap"><div class="tb-bar b3" style="--lvl:0.65"></div></div>
+          </div>
+          <span class="grad-text">ZENOVA</span>
+        </div>
+        <div class="global-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="global-search-input" placeholder="Search songs, artists, albums, genres…">
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="device-toggle" role="group" aria-label="Layout Orientation">
+          <button class="dev-btn active" id="dev-pc-btn" data-set-device="pc" title="PC Landscape Layout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <span>PC</span>
+          </button>
+          <button class="dev-btn" id="dev-phone-btn" data-set-device="phone" title="Phone Portrait Layout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+            <span>Phone</span>
+          </button>
+        </div>
+        <span class="badge badge-violet hidden" id="sleep-indicator"></span>
+        <button class="icon-btn hide-mobile" id="top-sleep-btn" title="Sleep Timer" aria-label="Sleep Timer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <button class="icon-btn mic-trigger" id="top-mic-btn" title="Voice Control (Tamil / English)" aria-label="Voice Control">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3M8 22h8"/></svg>
+        </button>
+        <button class="btn btn-primary btn-sm hide-mobile" id="top-import-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+          <span>Import Music</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dynamic View Stage -->
+    <main id="main-stage" tabindex="-1"></main>
+
+    <!-- Persistent Bottom Mini Player -->
+    <footer id="mini-player" aria-label="Music Player Controls">
+      <div class="mp-seek-mobile-bar" id="mp-seek-mobile"></div>
+
+      <div class="mp-track">
+        <button class="mp-art-btn" id="mp-art-btn" aria-label="Open fullscreen player">
+          <img id="mp-art" src="./assets/icon.svg" alt="Album Artwork">
+        </button>
+        <div class="mp-info" id="mp-info-click">
+          <div class="truncate mp-title" id="mp-title">ZENOVA</div>
+          <div class="truncate mp-artist">
+            <span id="mp-artist">Select a song to play</span>
+          </div>
+        </div>
+        <button class="icon-btn hide-mobile" id="mp-fav" title="Favorite" aria-label="Toggle favorite"></button>
+      </div>
+
+      <div class="mp-center">
+        <div class="mp-buttons">
+          <button class="icon-btn mp-shuffle" id="mp-shuffle" title="Shuffle" aria-label="Shuffle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/><path d="M3 7h4c2 0 4 2 5 5s3 5 5 5h4"/><path d="M3 17h4c2 0 4-2 5-5s3-5 5-5h4"/></svg>
+          </button>
+          <button class="icon-btn mp-prev" id="mp-prev" title="Previous" aria-label="Previous track">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2.5v14H6V5zm3.5 7 9.5 6.5V5.5L9.5 12z"/></svg>
+          </button>
+          <button class="icon-btn play-main" id="mp-play" title="Play / Pause" aria-label="Play or pause">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
+          </button>
+          <button class="icon-btn" id="mp-next" title="Next" aria-label="Next track">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 5H18v14h-2.5V5zM5 18.5 14.5 12 5 5.5v13z"/></svg>
+          </button>
+          <button class="icon-btn mp-repeat" id="mp-repeat" title="Repeat" aria-label="Repeat mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+        </div>
+        <div class="mp-seek">
+          <span class="mono" id="mp-cur">0:00</span>
+          <input type="range" class="neon-range" id="mp-seek" min="0" max="100" value="0" aria-label="Seek position">
+          <span class="mono" id="mp-dur">0:00</span>
+        </div>
+      </div>
+
+      <div class="mp-right">
+        <div class="three-bars tb-mini" data-zenova-bars="3" aria-hidden="true" style="margin-right:6px;">
+          <div class="tb-bar-wrap"><div class="tb-bar b1" style="--lvl:0.4"></div></div>
+          <div class="tb-bar-wrap"><div class="tb-bar b2" style="--lvl:0.7"></div></div>
+          <div class="tb-bar-wrap"><div class="tb-bar b3" style="--lvl:0.5"></div></div>
+        </div>
+        <button class="icon-btn" id="mp-queue" title="Queue" aria-label="Open queue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h14M3 18h10"/><circle cx="19" cy="17" r="2.5"/></svg>
+        </button>
+        <div class="mp-vol-wrap">
+          <button class="icon-btn" id="mp-mute" title="Mute" aria-label="Mute volume" style="width:30px;height:30px;"></button>
+          <input type="range" class="neon-range" id="mp-vol" min="0" max="100" value="85" aria-label="Volume">
+        </div>
+        <button class="icon-btn" id="mp-expand" title="Fullscreen Player" aria-label="Expand player">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav id="mobile-nav" aria-label="Mobile Navigation">
+    <button class="mnav-btn active" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10.5 9-7 9 7V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="mnav-btn" data-nav="library">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>Library</span>
+    </button>
+    <button class="mnav-btn" data-nav="cloud">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/></svg>
+      <span>Cloud</span>
+    </button>
+    <button class="mnav-btn" data-nav="playlists">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h12M4 12h12M4 18h8"/><circle cx="19" cy="17" r="3"/></svg>
+      <span>Lists</span>
+    </button>
+    <button class="mnav-btn" data-nav="visualizer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="9" width="4" height="11" rx="2"/><rect x="10" y="4" width="4" height="16" rx="2"/><rect x="16" y="7" width="4" height="13" rx="2"/></svg>
+      <span>Viz</span>
+    </button>
+    <button class="mnav-btn" data-nav="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Fullscreen Immersive Player -->
+  <section id="fs-player" aria-label="Fullscreen Player">
+    <div class="fs-top">
+      <button class="btn btn-glass btn-sm" id="fs-close">↓ Collapse</button>
+      <div style="font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent-1);font-weight:700;">Now Playing • ZENOVA</div>
+      <button class="btn btn-glass btn-sm" id="fs-viz-btn">Visualizer</button>
+    </div>
+    <div class="fs-body">
+      <div class="float-stage fs-art-wrap">
+        <div class="vinyl-disc" id="fs-vinyl"></div>
+        <div class="float-art" style="width:100%;height:100%;">
+          <img id="fs-art" src="./assets/icon.svg" alt="Current Song Artwork">
+        </div>
+      </div>
+      <div class="fs-controls-col">
+        <div style="display:flex;justify-content:center;">
+          <div class="three-bars tb-xl with-reflection" data-zenova-bars="3" aria-hidden="true">
+            <div class="tb-bar-wrap"><div class="tb-bar b1" style="--lvl:0.5"></div><div class="tb-reflect b1"></div></div>
+            <div class="tb-bar-wrap"><div class="tb-bar b2" style="--lvl:0.88"></div><div class="tb-reflect b2"></div></div>
+            <div class="tb-bar-wrap"><div class="tb-bar b3" style="--lvl:0.6"></div><div class="tb-reflect b3"></div></div>
+          </div>
+        </div>
+        <div>
+          <h2 class="fs-title" id="fs-title">ZENOVA</h2>
+          <p class="fs-artist" id="fs-artist">Select a song to start</p>
+        </div>
+        <div class="fs-seek-row">
+          <span class="mono" id="fs-cur">0:00</span>
+          <input type="range" class="neon-range" id="fs-seek" min="0" max="100" value="0" aria-label="Fullscreen seek">
+          <span class="mono" id="fs-dur">0:00</span>
+        </div>
+        <div class="fs-transport">
+          <button class="icon-btn" id="fs-shuffle" title="Shuffle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/><path d="M3 7h4c2 0 4 2 5 5s3 5 5 5h4"/><path d="M3 17h4c2 0 4-2 5-5s3-5 5-5h4"/></svg>
+          </button>
+          <button class="icon-btn" id="fs-prev" title="Previous">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2.5v14H6V5zm3.5 7 9.5 6.5V5.5L9.5 12z"/></svg>
+          </button>
+          <button class="icon-btn play-xl" id="fs-play" title="Play / Pause"></button>
+          <button class="icon-btn" id="fs-next" title="Next">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 5H18v14h-2.5V5zM5 18.5 14.5 12 5 5.5v13z"/></svg>
+          </button>
+          <button class="icon-btn" id="fs-repeat" title="Repeat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+        </div>
+        <div class="fs-sub-controls">
+          <button class="btn btn-glass btn-sm" id="fs-fav">Favorite</button>
+          <button class="btn btn-glass btn-sm" id="fs-sleep-btn">Sleep Timer</button>
+          <button class="btn btn-glass btn-sm" id="fs-queue-btn">Up Next Queue</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Up Next Queue Drawer -->
+  <aside id="queue-drawer" aria-label="Play Queue">
+    <div class="section-head" style="margin-bottom:12px;">
+      <h3>Up Next Queue</h3>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-glass btn-sm" id="queue-clear">Clear</button>
+        <button class="icon-btn" id="queue-close" aria-label="Close queue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="section-sub" style="margin-bottom:10px;">Drag songs to reorder your live queue.</p>
+    <div class="track-list" id="queue-list" style="overflow-y:auto;flex:1;"></div>
+  </aside>
+
+  <!-- Global Drag & Drop Import Overlay -->
+  <div id="drop-overlay" class="hidden">
+    <div class="drop-card">
+      <h2 class="grad-text" style="font-size:1.8rem;margin-bottom:8px;">Drop Audio Files to Import</h2>
+      <p style="color:var(--text-secondary);">MP3 • WAV • FLAC • M4A • OGG — Stored privately on your device</p>
+    </div>
+  </div>
+
+  <!-- Global Voice Execution HUD Pill (shows command completion from ANY page) -->
+  <div id="voice-hud" role="status" aria-live="polite">
+    <span class="live-dot" id="voice-hud-dot"></span>
+    <span id="voice-hud-text">Voice ready</span>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" aria-live="polite"></div>
+
+  <!-- Modular Zero-Build Scripts (Order-Safe, Works Offline & Over HTTP) -->
+  <script src="./js/core/bus.js"></script>
+  <script src="./js/core/utils.js"></script>
+  <script src="./js/data/seed-library.js"></script>
+  <script src="./js/core/store.js"></script>
+  <script src="./js/core/audio-engine.js"></script>
+  <script src="./js/features/three-bars.js"></script>
+  <script src="./js/features/visualizer.js"></script>
+  <script src="./js/features/voice-assistant.js"></script>
+  <script src="./js/features/importer.js"></script>
+  <script src="./js/features/playlists.js"></script>
+  <script src="./js/features/ui-components.js"></script>
+  <script src="./js/views/home.js"></script>
+  <script src="./js/views/library.js"></script>
+  <script src="./js/views/cloud.js"></script>
+  <script src="./js/views/playlists-view.js"></script>
+  <script src="./js/views/visualizer-view.js"></script>
+  <script src="./js/views/voice-view.js"></script>
+  <script src="./js/views/settings-view.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

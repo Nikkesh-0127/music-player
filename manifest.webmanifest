@@ -1,0 +1,19 @@
+{
+  "name": "ZENOVA — Next-Gen Music Player",
+  "short_name": "ZENOVA",
+  "description": "Futuristic glassmorphism music ecosystem with signature three-bar sound system, 3D visualizer, Tamil & English voice control, local & cloud music libraries.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050712",
+  "theme_color": "#070b1a",
+  "categories": ["music", "entertainment", "multimedia"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
